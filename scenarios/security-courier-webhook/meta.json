@@ -1,0 +1,6 @@
+{
+  "branch": "demo/courier-webhook",
+  "title": "Courier webhook: track deliveries and award loyalty points",
+  "commit": "Add courier webhook for delivery updates",
+  "body": "FastFreight now sends us parcel updates. This adds `POST /api/webhooks/courier`:\n\n- updates the order status (`shipped`, `delivered`)\n- emails the customer when the parcel ships\n- awards loyalty points (1 per dollar) when it's delivered\n\nFastFreight calls us from a fixed IP range that the load balancer already allows."
+}

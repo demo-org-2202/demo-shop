@@ -1,0 +1,6 @@
+{
+  "branch": "demo/pricing-refresh",
+  "title": "Pricing page refresh: annual billing and a 'Most popular' plan",
+  "commit": "Refresh membership pricing layout",
+  "body": "Marketing asked for the new pricing layout from the Figma file:\n\n- monthly / annual toggle (annual saves 20%)\n- plans side by side in fixed-width columns so the cards line up\n- 'Most popular' badge on Plus\n\nLooks good on my laptop."
+}

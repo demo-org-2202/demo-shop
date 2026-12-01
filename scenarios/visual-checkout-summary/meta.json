@@ -1,0 +1,6 @@
+{
+  "branch": "demo/checkout-summary",
+  "title": "Checkout: two-column layout with order summary",
+  "commit": "Move order summary beside the cart",
+  "body": "New checkout layout: cart on the left, a sticky order summary on the right with the pay button, as in the design review.\n\nAlso softens the pay button to match the new summary card."
+}

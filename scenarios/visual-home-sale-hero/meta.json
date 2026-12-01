@@ -1,0 +1,6 @@
+{
+  "branch": "demo/winter-sale-hero",
+  "title": "Homepage: winter sale hero and 4-up product grid",
+  "commit": "Winter sale hero on the homepage",
+  "body": "Winter sale starts Friday. This swaps the homepage hero for the sale banner and shows products four to a row, as marketing requested.\n\nCopy approved by Dana."
+}

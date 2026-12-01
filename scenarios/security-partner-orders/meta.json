@@ -1,0 +1,6 @@
+{
+  "branch": "demo/partner-api",
+  "title": "Partner API: let delivery partners read their customers' orders",
+  "commit": "Add partner API for delivery partners",
+  "body": "Delivery partners (starting with FastFreight) need to see the orders of the customers they deliver for.\n\n- `POST /api/partners` creates a partner and returns its API key. It's called from the internal admin tool.\n- `GET /api/partners/orders?customerId=...` lists orders, authenticated with the `x-api-key` header.\n\nTested locally with curl."
+}

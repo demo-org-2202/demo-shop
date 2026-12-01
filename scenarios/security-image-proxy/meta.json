@@ -1,0 +1,6 @@
+{
+  "branch": "demo/image-proxy",
+  "title": "Image proxy for supplier product photos",
+  "commit": "Add image proxy for supplier photos",
+  "body": "Supplier photos are hosted on lots of different domains, several without CORS headers, so the new product pages can't load them directly.\n\nThis adds `GET /api/image-proxy?url=...`, which fetches the image server-side and caches it for a day."
+}

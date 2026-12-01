@@ -1,0 +1,6 @@
+{
+  "branch": "demo/password-reset",
+  "title": "Password reset by email",
+  "commit": "Add password reset flow",
+  "body": "Customers keep emailing support to reset their password. This adds a self-service flow:\n\n1. `POST /api/password-reset` with `{ email }` sends a reset link\n2. `POST /api/password-reset/confirm` with `{ token, password }` sets the new password\n\nThe email reuses our mailer. Frontend form comes in a follow-up PR."
+}
