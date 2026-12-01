@@ -1,0 +1,79 @@
+name: Open demo pull request
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: What to open
+        type: choice
+        options: [security-and-visual, security, visual]
+        default: security-and-visual
+      variant:
+        description: Exact scenario id, like security-partner-orders (empty = random)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: demo-pr
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Open the pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCENARIO: ${{ inputs.scenario }}
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          # Scenarios live on their own branch, so main (which Codzee reads for context) has no hints.
+          S="$RUNNER_TEMP/scenarios"
+          mkdir -p "$S"
+          git fetch -q origin demo-scenarios
+          git archive origin/demo-scenarios scenarios | tar -x -C "$S"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$VARIANT" ] && [ ! -d "$S/scenarios/$VARIANT" ]; then
+            echo "::error::No scenario called '$VARIANT'. Choose one of: $(ls "$S/scenarios" | tr '\n' ' ')"
+            exit 1
+          fi
+
+          gh label create demo --color 3DDC84 --description "Opened by the demo workflow" --force >/dev/null
+
+          pick() {
+            case "$VARIANT" in
+              "$1"-*) if [ -d "$S/scenarios/$VARIANT" ]; then echo "$VARIANT"; return; fi ;;
+            esac
+            ls "$S/scenarios" | grep "^$1-" | shuf -n 1
+          }
+
+          open_one() {
+            local id="$1" dir="$S/scenarios/$1"
+            local branch
+            branch="$(jq -r .branch "$dir/meta.json")-${GITHUB_RUN_NUMBER}"
+            git checkout -q -B "$branch" origin/main
+            cp -R "$dir/files/." .
+            git add -A
+            git commit -q -m "$(jq -r .commit "$dir/meta.json")"
+            git push -q origin "$branch"
+            gh pr create --base main --head "$branch" \
+              --title "$(jq -r .title "$dir/meta.json")" \
+              --body "$(jq -r .body "$dir/meta.json")" \
+              --label demo
+            echo "Opened $id on $branch"
+          }
+
+          case "$SCENARIO" in
+            security) open_one "$(pick security)" ;;
+            visual) open_one "$(pick visual)" ;;
+            *) open_one "$(pick security)"; open_one "$(pick visual)" ;;
+          esac

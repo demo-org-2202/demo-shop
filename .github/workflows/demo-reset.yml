@@ -1,0 +1,28 @@
+name: Reset demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: demo-pr
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close demo pull requests and delete their branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for n in $(gh pr list -R "$REPO" --label demo --state open --limit 100 --json number -q '.[].number'); do
+            gh pr close "$n" -R "$REPO" --delete-branch || true
+          done
+          for ref in $(gh api "repos/$REPO/git/matching-refs/heads/demo/" -q '.[].ref'); do
+            gh api -X DELETE "repos/$REPO/git/${ref}" >/dev/null || true
+          done
+          echo "Demo reset."
