@@ -5,7 +5,7 @@ export default function Home() {
     <>
       <section className="section" style={{ background: "var(--ink)", color: "#fff", borderRadius: 20, padding: "56px 40px", margin: "32px 0" }}>
         <p className="eyebrow" style={{ color: "#f6ae2d" }}>Winter sale · ends Sunday</p>
-        <h1 style={{ fontSize: 80, whiteSpace: "nowrap" }}>Up to 40% off everything warm.</h1>
+        <h1 style={{ fontSize: "clamp(36px, 7vw, 72px)", color: "#fff" }}>Up to 40% off everything warm.</h1>
         <p className="lead" style={{ color: "#c9d3db" }}>Jackets, boots and packs. Free shipping on orders over $100.</p>
         <a className="btn" href="#shop" style={{ background: "#f6ae2d", color: "var(--ink)" }}>Shop the sale</a>
       </section>
