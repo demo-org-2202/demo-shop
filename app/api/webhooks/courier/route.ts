@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     await sendShippedEmail(customer.email, customer.name, order.id);
   }
   if (event.status === "delivered") {
-    award(order.customerId, Math.round(order.total));
+    award(order.customerId, Math.floor(order.total));
   }
   return NextResponse.json({ ok: true });
 }
