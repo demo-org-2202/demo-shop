@@ -12,6 +12,10 @@ on:
         description: Exact scenario id, like security-partner-orders (empty = random)
         required: false
         default: ""
+      draft:
+        description: Open as draft (Codzee waits until you click "Ready for review")
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -32,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SCENARIO: ${{ inputs.scenario }}
           VARIANT: ${{ inputs.variant }}
+          DRAFT: ${{ inputs.draft }}
         run: |
           set -euo pipefail
           # Scenarios live on their own branch, so main (which Codzee reads for context) has no hints.
@@ -68,8 +73,9 @@ jobs:
             gh pr create --base main --head "$branch" \
               --title "$(jq -r .title "$dir/meta.json")" \
               --body "$(jq -r .body "$dir/meta.json")" \
-              --label demo
-            echo "Opened $id on $branch"
+              --label demo \
+              $([ "$DRAFT" = "true" ] && echo --draft)
+            echo "Opened $id on $branch$([ "$DRAFT" = "true" ] && echo ' as a draft')"
           }
 
           case "$SCENARIO" in
